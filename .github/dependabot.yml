@@ -1,38 +1,49 @@
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /fluentd
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker-compose
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker-compose
-    directory: /elk/l1-basic-elasticsearch-kibana
-    schedule:
-      interval: weekly
-    ignore:
-      # Elasticsearch, Kibana and Logstash must move to a new major together: do it by hand.
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-  - package-ecosystem: docker-compose
-    directory: /elk/l2-logstash-pipelines
-    schedule:
-      interval: weekly
-    ignore:
-      # Elasticsearch, Kibana and Logstash must move to a new major together: do it by hand.
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
-  - package-ecosystem: docker-compose
-    directory: /elk/l4-elasticsearch-cluster
-    schedule:
-      interval: weekly
-    ignore:
-      # Elasticsearch, Kibana and Logstash must move to a new major together: do it by hand.
-      - dependency-name: "*"
-        update-types: ["version-update:semver-major"]
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /fluentd
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker-compose
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker-compose
+  directory: /elk/l1-basic-elasticsearch-kibana
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker-compose
+  directory: /elk/l2-logstash-pipelines
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker-compose
+  directory: /elk/l4-elasticsearch-cluster
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
