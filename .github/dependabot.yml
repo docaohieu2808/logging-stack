@@ -1,4 +1,6 @@
 # Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
+# Dependabot only reads compose files named like compose.yml or docker-compose-<one-word>.yml, so of the
+# compose files here it sees just the l2 one. Bump the image tags in the others by hand.
 version: 2
 multi-ecosystem-groups:
   all-dependencies:
@@ -16,30 +18,7 @@ updates:
       - '*'
     multi-ecosystem-group: all-dependencies
   - package-ecosystem: docker-compose
-    directory: /
-    patterns:
-      - '*'
-    multi-ecosystem-group: all-dependencies
-  - package-ecosystem: docker-compose
-    directory: /elk/l1-basic-elasticsearch-kibana
-    ignore:
-      - dependency-name: '*'
-        update-types:
-          - version-update:semver-major
-    patterns:
-      - '*'
-    multi-ecosystem-group: all-dependencies
-  - package-ecosystem: docker-compose
     directory: /elk/l2-logstash-pipelines
-    ignore:
-      - dependency-name: '*'
-        update-types:
-          - version-update:semver-major
-    patterns:
-      - '*'
-    multi-ecosystem-group: all-dependencies
-  - package-ecosystem: docker-compose
-    directory: /elk/l4-elasticsearch-cluster
     ignore:
       - dependency-name: '*'
         update-types:
